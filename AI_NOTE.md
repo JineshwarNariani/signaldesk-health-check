@@ -12,9 +12,13 @@ missing-value spellings, and invariant checks. That last one mattered —
 is in **row identity and comparability**, not impossible values. That ruled out
 a class of checks I would otherwise have written.
 
-I also had it generate stress-test exports: a renamed legal-ops domain, a clean
-week, one with more duplicates, one where the change genuinely worked, one with
-unfamiliar note wording. Those found real bugs. Four survive as `selftest.py`.
+It also scaffolded the two renderers — `weekly_read.html` (the actual
+deliverable: a bridge chart plus one card per finding, headline visible,
+explanation behind a toggle) and a plain-text terminal version from the same
+data, so the two can never disagree. And it generated stress-test exports: a
+renamed legal-ops domain, a clean week, one with more duplicates, one where the
+change genuinely worked, unfamiliar note wording. Those found real bugs. Four
+survive as `selftest.py`.
 
 ## One moment that helped
 
