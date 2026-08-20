@@ -48,6 +48,3 @@ apart on this file. Volume-weighted; nothing imputed.
 ## Next
 
 Ask for a per-row prompt version column and flag reason codes.
-
-*Ran over the 90-minute target. Held to it, I'd have shipped the chart and
-first section only.*

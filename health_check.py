@@ -46,6 +46,10 @@ MIN_FALL_PP = 10.0       # smallest day-over-day acceptance fall worth naming
 
 # ----------------------------------------------------------------- helpers
 
+def _plural(n, one, many=None):
+    return one if n == 1 else (many or one + "s")
+
+
 def acceptance(df):
     """Accepted per *completed* session, volume-weighted.
 
@@ -120,8 +124,9 @@ def load(path):
     miscased = int(work["team"].ne(work["team"].str.strip().str.title()).sum())
     if miscased:
         work["team"] = work["team"].str.strip().str.title()
-        notes.append(f"{miscased} row(s) had team capitalisation normalised, "
-                     f"so one team is not counted as two")
+        notes.append(f"{miscased} {_plural(miscased, 'row')} had team "
+                     f"capitalisation normalised, so one team is not counted "
+                     f"as two")
 
     dupes = int(work.duplicated(subset=GRAIN).sum())
     if dupes:
@@ -175,10 +180,6 @@ def headline_effect(raw, clean, cut):
 
 # ------------------------------------------------------------ the sections
 
-def _plural(n, one, many=None):
-    return one if n == 1 else (many or one + "s")
-
-
 def build_bridge(raw, clean, cut, eff):
     """How the reported number shrinks as each kind of bad row comes out.
 
@@ -217,9 +218,8 @@ def build_bridge(raw, clean, cut, eff):
     if n_bad:
         d = delta(work[~bad])
         if d is not None:
-            steps.append(Step(f"take out {n_bad} row(s) of demo or test "
-                              f"traffic".replace("(s)", "" if n_bad == 1 else "s"),
-                              d - running))
+            steps.append(Step(f"take out {n_bad} {_plural(n_bad, 'row')} of "
+                              f"demo or test traffic", d - running))
             running = d
 
     return Bridge(start_label="What the export reports", start=start,
@@ -391,8 +391,9 @@ def sec_cannot_conclude(clean, cut, eff, inconclusive):
                       f"Telling them apart needs either a period with only one "
                       f"of them, or a column recording which version each row "
                       f"ran under.",
-                detail=f"{len(other)} row(s) in the post-change window carry a "
-                       f"second-change note."))
+                detail=f"{len(other)} {_plural(len(other), 'row')} in the "
+                       f"post-change window {_plural(len(other), 'carries', 'carry')} "
+                       f"a second-change note."))
 
     n = len(findings)
     return Section(
@@ -540,8 +541,13 @@ def sec_method(clean, notes):
     for line in notes:
         findings.append(Finding(
             headline="A small correction was applied before counting",
-            impact=line, plain="Applied to a copy in memory.",
-            detail=line))
+            impact=line,
+            plain="Two spellings of the same team name would otherwise be "
+                  "counted as two separate teams, splitting that team's "
+                  "sessions across both and making each look smaller than it "
+                  "is. Corrected on a copy in memory; the file on disk is "
+                  "untouched.",
+            detail="team names are stripped and title-cased before grouping."))
 
     findings.append(Finding(
         headline="Nothing was filled in or guessed",
