@@ -47,4 +47,4 @@ apart on this file. Volume-weighted; nothing imputed.
 
 ## Next
 
-Ask for a per-row prompt version column and flag reason codes.
+To ask for a per-row prompt version column and flag reason codes.
